@@ -1,6 +1,5 @@
-// src/components/common/ProgressBar.jsx
 const ProgressBar = ({ progress }) => {
-  // Ensure progress is between 0 and 100
+ 
   const validProgress = Math.min(100, Math.max(0, progress));
 
   return (

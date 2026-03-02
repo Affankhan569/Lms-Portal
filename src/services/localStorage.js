@@ -6,7 +6,6 @@ const KEYS = {
   SESSION: 'lms_session',
 };
 
-// Initialize LocalStorage with mock data if empty
 export const initializeData = () => {
   if (!localStorage.getItem(KEYS.USERS)) {
     localStorage.setItem(KEYS.USERS, JSON.stringify(MOCK_USERS));
@@ -55,7 +54,6 @@ export const AuthService = {
     return JSON.parse(localStorage.getItem(KEYS.SESSION));
   },
 
-  // --- NEW: Quiz Logic ---
    saveQuizResult: (courseId, score) => {
     const sessionUser = JSON.parse(localStorage.getItem(KEYS.SESSION));
     const users = JSON.parse(localStorage.getItem(KEYS.USERS));
@@ -84,7 +82,6 @@ export const AuthService = {
     return false;
   },
 
-  // --- NEW: Lesson Progress Logic ---
   markLessonComplete: (courseId, lessonId) => {
     const user = JSON.parse(localStorage.getItem(KEYS.SESSION));
     const users = JSON.parse(localStorage.getItem(KEYS.USERS));
@@ -112,9 +109,9 @@ export const AuthService = {
         users[userIndex].progress = user.progress;
         localStorage.setItem(KEYS.USERS, JSON.stringify(users));
       }
-      return true; // Return true to indicate update happened
+      return true; 
     }
-    return false; // Lesson was already completed
+    return false; 
   }
 };
 
@@ -181,7 +178,6 @@ export const CourseService = {
     return false;
   },
 
-  // BULLETPROOF DELETE FUNCTION
   deleteCourse: (id) => {
     try {
       const courses = JSON.parse(localStorage.getItem('lms_courses')) || [];

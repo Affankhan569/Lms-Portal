@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Optional: smooth scrolling for the whole app */
 html {
   scroll-behavior: smooth;
 }

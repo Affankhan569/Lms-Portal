@@ -23,8 +23,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminReports from './pages/admin/AdminReports';
 import AdminApprovals from './pages/admin/AdminApprovals';
-// --- PLACEHOLDERS ---
-// I have deleted AdminDashboard and InstructorDashboard placeholders from here!
+
 const Unauthorized = () => <div className="p-10 text-red-500"><h1>Unauthorized Access</h1></div>;
 
 function App() {

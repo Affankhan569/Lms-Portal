@@ -1,14 +1,11 @@
-// src/pages/admin/AdminReports.jsx
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { CourseService } from '../../services/localStorage';
 
-// Colors for the Pie Chart
 const COLORS = ['#3B82F6', '#8B5CF6', '#10B981', '#F59E0B'];
 
 const AdminReports = () => {
   const allCourses = CourseService.getAll();
 
-  // Calculate data for the Pie Chart (Courses by Category)
   const categoryData = allCourses.reduce((acc, course) => {
     const existing = acc.find(item => item.name === course.category);
     if (existing) {
@@ -19,7 +16,6 @@ const AdminReports = () => {
     return acc;
   }, []);
 
-  // If no courses exist, provide some mock data for the chart to render
   const chartData = categoryData.length > 0 ? categoryData : [
     { name: 'Development', value: 4 },
     { name: 'Business', value: 2 },
@@ -104,7 +100,7 @@ const AdminReports = () => {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {allCourses.map((course, index) => {
-                // Generate a mock completion rate for demonstration
+               
                 const mockCompletion = Math.floor(Math.random() * 40) + 40; 
                 return (
                   <tr key={course.id || index} className="hover:bg-gray-50">

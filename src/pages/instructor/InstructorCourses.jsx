@@ -1,4 +1,3 @@
-// src/pages/instructor/InstructorCourses.jsx
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -17,18 +16,16 @@ const InstructorCourses = () => {
     }
   }, [user]);
 
-  // NEW: Handle Deletion
+ 
  const handleDelete = (id) => {
     if (window.confirm('Are you sure you want to delete this course? This will permanently remove it for all students.')) {
       try {
-        // 1. Delete from database
         const success = CourseService.deleteCourse(id);
         
         if (success) {
-          // 2. Remove from the local state so it instantly disappears from the table
           setCourses(courses.filter(course => course.id !== id));
           
-          // 3. Show success notification
+          
           toast.success('Course deleted successfully!');
         } else {
           toast.error("Database failed to delete the course.");

@@ -1,4 +1,3 @@
-// src/pages/auth/Login.jsx
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -6,10 +5,6 @@ import { Mail, Lock, User, Shield, GraduationCap, LogIn, BookOpen } from 'lucide
 import toast from 'react-hot-toast';
 import { AuthService } from '../../services/localStorage';
 import { loginSuccess } from '../../features/auth/authSlice';
-
-// Note: Ensure you are importing your actual Redux login action here!
-// If your action is named differently, update it below in the handleSubmit.
-// import { setCredentials } from '../../features/auth/authSlice'; 
 
 const Login = () => {
   const navigate = useNavigate();
@@ -47,7 +42,6 @@ const Login = () => {
 
     if (response.success) {
       
-      // REPLACE THE DISPATCH LINE WITH THIS:
      dispatch(loginSuccess(response.user));
       
       toast.success(`Welcome back, ${response.user.name}!`);

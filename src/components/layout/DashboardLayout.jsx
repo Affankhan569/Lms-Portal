@@ -1,16 +1,24 @@
-// src/components/layout/DashboardLayout.jsx
+import { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
-import { Outlet } from 'react-router-dom';
 
 const DashboardLayout = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      <Sidebar />
-      <div className="ml-64 flex-1 flex flex-col">
-        <Navbar />
-        <main className="flex-1 p-8 overflow-y-auto">
-          <Outlet /> {/* This is where your page content will appear */}
+    <div className="flex h-screen w-full bg-gray-50 text-gray-900 overflow-hidden">
+      
+      <Sidebar 
+        isOpen={isMobileMenuOpen} 
+        closeSidebar={() => setIsMobileMenuOpen(false)} 
+      />
+      
+      <div className="flex flex-1 flex-col h-screen w-full transition-all duration-300 md:pl-64">
+        <Navbar toggleMobileMenu={() => setIsMobileMenuOpen(true)} />
+        
+        <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6 bg-gray-50 transition-colors dark:bg-gray-950 dark:text-gray-100">
+          <Outlet />
         </main>
       </div>
     </div>

@@ -1,4 +1,3 @@
-// src/pages/student/StudentCertificates.jsx
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Award, Download, Lock } from 'lucide-react';
@@ -30,7 +29,7 @@ const StudentCertificates = () => {
         {courses.map((course) => {
           // Check the specific user's quizResults dictionary for THIS course's ID
           const userScore = user?.quizResults?.[course.id];
-          const isUnlocked = userScore >= 70; // Must be 70% or higher to unlock
+          const isUnlocked = userScore >= 70; 
 
           return (
             <div 

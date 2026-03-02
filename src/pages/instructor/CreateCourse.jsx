@@ -1,4 +1,3 @@
-// src/pages/instructor/CreateCourse.jsx
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -19,14 +18,11 @@ const CreateCourse = () => {
     thumbnail: 'https://placehold.co/600x400/png?text=New+Course',
   });
 
-  // Lessons State
   const [lessons, setLessons] = useState([]);
   const [newLesson, setNewLesson] = useState({ title: '', duration: '', videoUrl: '' });
 
-  // Quiz State
   const [quiz, setQuiz] = useState([]);
 
-  // --- Lesson Handlers ---
   const handleAddLesson = () => {
     if (newLesson.title && newLesson.videoUrl) {
       setLessons([...lessons, { ...newLesson, id: `l${Date.now()}` }]);
@@ -40,13 +36,12 @@ const CreateCourse = () => {
     setLessons(lessons.filter(l => l.id !== id));
   };
 
-  // --- Quiz Handlers ---
   const handleAddQuestion = () => {
     setQuiz([...quiz, {
       id: `q${Date.now()}`,
       question: '',
       options: ['', '', '', ''],
-      answer: 0 // Default to the first option being correct
+      answer: 0 
     }]);
   };
 
@@ -73,7 +68,6 @@ const CreateCourse = () => {
     setQuiz(quiz.map(q => q.id === qId ? { ...q, answer: optIndex } : q));
   };
 
-  // --- Submit Handler ---
   const handleSubmit = (e) => {
     e.preventDefault();
     
@@ -82,7 +76,6 @@ const CreateCourse = () => {
       return;
     }
 
-    // Basic Quiz Validation (ensure questions have text if added)
     const isValidQuiz = quiz.every(q => q.question.trim() !== '' && q.options.every(o => o.trim() !== ''));
     if (quiz.length > 0 && !isValidQuiz) {
       toast.error('Please fill out all question and option fields in the quiz builder.');
@@ -95,7 +88,7 @@ const CreateCourse = () => {
       instructorName: user.name,
       price: parseFloat(courseData.price) || 0,
       lessons: lessons,
-      quiz: quiz // Now dynamically populated!
+      quiz: quiz 
     };
 
     CourseService.addCourse(newCourse);

@@ -22,14 +22,9 @@ const StudentDashboard = () => {
   const [enrolledCourses, setEnrolledCourses] = useState([]);
 
   useEffect(() => {
-    // Fetch courses and filter by what the user is enrolled in
-    // Note: In a real app, we'd fetch user.enrolledCourses IDs
     const allCourses = CourseService.getApprovedCourses();
-    const currentUser = AuthService.getCurrentUser(); // Get fresh user data for progress
+    const currentUser = AuthService.getCurrentUser(); 
     
-    // For this mock, we assume user is enrolled in 'c1' if it's in the default mock list
-    // Or we check currentUser.enrolledCourses if you implemented that logic.
-    // Let's filter manually based on mock data logic:
     const myCourses = allCourses.filter(c => currentUser.enrolledCourses?.includes(c.id) || c.id === 'c1');
     
     // Attach progress to the course object for display

@@ -1,4 +1,3 @@
-// src/pages/admin/AdminUsers.jsx
 import { useState, useEffect } from 'react';
 import { Search, Edit, Trash2, Shield, User, GraduationCap } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -17,15 +16,12 @@ const AdminUsers = () => {
     user.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // We now pass the entire user object to check their role
   const handleDelete = (targetUser) => {
-    // 1. Safety Check: Prevent deleting ANY Admin account
     if (targetUser.role === 'admin') {
       toast.error(`Action Denied: You cannot delete an Admin account (${targetUser.name}).`);
       return;
     }
 
-    // 2. Standard delete confirmation for Instructors and Students
     if (window.confirm(`Are you sure you want to delete ${targetUser.name}?`)) {
       const updatedUsers = users.filter(u => u.email !== targetUser.email);
       setUsers(updatedUsers);

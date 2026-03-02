@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { PlayCircle, CheckCircle, ArrowLeft, CheckSquare } from 'lucide-react';
 import { CourseService, AuthService } from '../../services/localStorage';
-import ProgressBar from '../../components/common/ProgressBar'; // <--- Import
+import ProgressBar from '../../components/common/ProgressBar'; 
 
 const CoursePlayer = () => {
   const { courseId } = useParams();
@@ -10,11 +10,9 @@ const CoursePlayer = () => {
   const [currentLesson, setCurrentLesson] = useState(null);
   const [completedLessons, setCompletedLessons] = useState([]);
 
-  // Helper to refresh progress
   const loadProgress = () => {
     const user = AuthService.getCurrentUser();
-    if (user && user.progress && user.progress[courseId]) {
-      // Ensure it's an array (handle legacy data)
+    if (user && user.progress && user.progress[courseId]) { 
       const progressData = Array.isArray(user.progress[courseId]) 
         ? user.progress[courseId] 
         : [];
@@ -34,13 +32,12 @@ const CoursePlayer = () => {
   const handleMarkComplete = () => {
     if (currentLesson) {
       AuthService.markLessonComplete(courseId, currentLesson.id);
-      loadProgress(); // Refresh UI
+      loadProgress(); 
     }
   };
 
   if (!course) return <div className="p-10">Loading...</div>;
 
-  // Calculate Percentage
   const totalLessons = course.lessons?.length || 0;
   const completedCount = completedLessons.length;
   const progressPercentage = totalLessons === 0 ? 0 : (completedCount / totalLessons) * 100;

@@ -1,7 +1,5 @@
-// src/pages/instructor/InstructorStudents.jsx
 import { Search, Mail } from 'lucide-react';
 
-// Using mock data for the UI representation of the progress table
 const MOCK_STUDENTS = [
   { id: 1, name: 'Alice Student', email: 'student@lms.com', course: 'Complete React Guide 2026', progress: 100, score: 85 },
   { id: 2, name: 'Bob Smith', email: 'bob@example.com', course: 'Complete React Guide 2026', progress: 45, score: 0 },

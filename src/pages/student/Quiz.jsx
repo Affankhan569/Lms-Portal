@@ -1,16 +1,15 @@
-// src/pages/student/Quiz.jsx
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux'; // <-- NEW IMPORT
+import { useDispatch } from 'react-redux'; 
 import { CheckCircle, XCircle, ArrowLeft } from 'lucide-react';
 import { CourseService, AuthService } from '../../services/localStorage';
-import { loginSuccess } from '../../features/auth/authSlice'; // <-- NEW IMPORT
+import { loginSuccess } from '../../features/auth/authSlice'; 
 import toast from 'react-hot-toast';
 
 const Quiz = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
-  const dispatch = useDispatch(); // <-- NEW DISPATCHER
+  const dispatch = useDispatch(); 
   
   const [course, setCourse] = useState(null);
   const [answers, setAnswers] = useState({});
@@ -65,7 +64,6 @@ const Quiz = () => {
     // 1. Save result to LocalStorage
     AuthService.saveQuizResult(courseId, finalScore);
     
-    // 2. INSTANT SYNC: Tell Redux about the new score so certificates unlock instantly!
     const updatedUser = AuthService.getCurrentUser();
     if (updatedUser) {
       dispatch(loginSuccess(updatedUser));

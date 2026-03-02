@@ -1,4 +1,3 @@
-// src/pages/student/StudentCourses.jsx
 import { useState, useEffect } from 'react';
 import { Search, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';

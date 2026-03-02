@@ -1,37 +1,80 @@
-// src/components/layout/Navbar.jsx
-import { useDispatch } from 'react-redux';
-import { LogOut, Bell } from 'lucide-react';
-import { logout } from '../../features/auth/authSlice';
+import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { LogOut, Sun, Moon, Menu } from 'lucide-react';
+import { AuthService } from '../../services/localStorage';
 import { useNavigate } from 'react-router-dom';
 
-const Navbar = () => {
-  const dispatch = useDispatch();
+const Navbar = ({ toggleMobileMenu }) => { 
+  const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      setIsDark(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      setIsDark(true);
+    }
+  };
 
   const handleLogout = () => {
-    dispatch(logout());
-    navigate('/login');
+    AuthService.logout();
+    window.location.href = '/login';
   };
 
   return (
-    <header className="flex h-16 items-center justify-between bg-white px-8 shadow-sm">
-      <h2 className="text-lg font-semibold text-gray-700">Welcome Back!</h2>
+    <nav className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-gray-200 bg-white px-4 shadow-sm transition-colors duration-200 dark:border-gray-800 dark:bg-gray-900 sm:px-6">
       
-      <div className="flex items-center gap-6">
-        <button className="relative text-gray-500 hover:text-gray-700">
-          <Bell size={20} />
-          <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-red-500"></span>
+      {/* Left Side: Mobile Menu Button */}
+      <div className="flex items-center gap-4">
+        <button 
+          onClick={toggleMobileMenu}
+          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 md:hidden"
+        >
+          <Menu size={24} />
         </button>
+      </div>
+
+      {/* Right Side: Theme, Profile, Logout */}
+      <div className="flex items-center gap-3 sm:gap-4">
+        
+        <button 
+          onClick={toggleTheme}
+          className="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+        >
+          {isDark ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
+
+        <div className="hidden text-right md:block">
+          <p className="text-sm font-bold text-gray-900 dark:text-white">{user?.name}</p>
+          <p className="text-xs font-medium capitalize text-gray-500 dark:text-gray-400">{user?.role}</p>
+        </div>
+        
+        <img 
+          src={user?.avatar || "https://ui-avatars.com/api/?name=User"} 
+          alt="Profile" 
+          className="h-8 w-8 cursor-pointer rounded-full border border-gray-200 object-cover dark:border-gray-700 sm:h-9 sm:w-9" 
+        />
         
         <button 
           onClick={handleLogout}
-          className="flex items-center gap-2 rounded-md border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+          className="flex items-center gap-2 rounded-lg bg-red-50 px-2 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40 sm:px-3"
         >
-          <LogOut size={16} />
-          Logout
+          <LogOut size={16} /> <span className="hidden sm:inline">Logout</span>
         </button>
       </div>
-    </header>
+    </nav>
   );
 };
 

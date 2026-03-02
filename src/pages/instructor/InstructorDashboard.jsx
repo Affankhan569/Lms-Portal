@@ -1,4 +1,3 @@
-// src/pages/instructor/InstructorDashboard.jsx
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -28,7 +27,6 @@ const InstructorDashboard = () => {
     }
   }, [user]);
 
-  // Calculate dummy stats
   const totalStudents = myCourses.reduce((acc, course) => acc + (course.students || 0), 0);
   const totalRevenue = myCourses.reduce((acc, course) => acc + (course.price * (course.students || 0)), 0);
 

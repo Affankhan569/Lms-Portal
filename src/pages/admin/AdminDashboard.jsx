@@ -1,9 +1,7 @@
-// src/pages/admin/AdminDashboard.jsx
 import { Users, BookOpen, DollarSign, TrendingUp } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { CourseService } from '../../services/localStorage';
 
-// Mock data for the chart [cite: 32, 50]
 const enrollmentData = [
   { name: 'Jan', enrollments: 400 },
   { name: 'Feb', enrollments: 300 },

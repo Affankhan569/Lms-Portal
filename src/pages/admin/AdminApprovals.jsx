@@ -1,4 +1,3 @@
-// src/pages/admin/AdminApprovals.jsx
 import { useState, useEffect } from 'react';
 import { CheckCircle, XCircle, Eye, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -7,8 +6,7 @@ import { CourseService } from '../../services/localStorage';
 const AdminApprovals = () => {
   const [pendingCourses, setPendingCourses] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-
-  // Fetch real pending courses from local storage
+  
   useEffect(() => {
     setPendingCourses(CourseService.getPendingCourses());
   }, []);

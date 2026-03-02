@@ -1,4 +1,3 @@
-// src/components/common/CourseCard.jsx
 import { Clock, Star, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
